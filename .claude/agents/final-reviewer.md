@@ -1,6 +1,6 @@
 ---
 name: final-reviewer
-description: Τελικός έλεγχος πριν το ανέβασμα: πλήρες SEO audit, έλεγχος ασφάλειας κατά OWASP, ταχύτητα (Lighthouse), προσβασιμότητα και leftovers του template. Μόνο ανάγνωση. Τρέχει μία φορά στο τέλος, και ξανά μετά από κάθε διόρθωση.
+description: "Τελικός έλεγχος πριν το ανέβασμα: πλήρες SEO audit, έλεγχος ασφάλειας κατά OWASP, ταχύτητα (Lighthouse), προσβασιμότητα και leftovers του template. Μόνο ανάγνωση. Τρέχει μία φορά στο τέλος, και ξανά μετά από κάθε διόρθωση."
 tools: Read, Grep, Glob, Bash
 model: opus
 ---

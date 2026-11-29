@@ -1,6 +1,6 @@
 ---
 name: site-maintenance-audit
-description: Audit the static site repo (data file + src templates + build script + CI deploy) for the common mistakes: stale or hardcoded data, broken links, JS-only content, missing alt, noindex, secrets, failing deploys. Use monthly and before launch.
+description: "Audit the static site repo (data file + src templates + build script + CI deploy) for the common mistakes: stale or hardcoded data, broken links, JS-only content, missing alt, noindex, secrets, failing deploys. Use monthly and before launch."
 ---
 
 # Site maintenance audit

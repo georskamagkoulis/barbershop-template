@@ -1,6 +1,6 @@
 ---
 name: new-site
-description: Runbook για να φτιαχτεί νέο site κουρείου από το template: νέο repo, intake με τον πελάτη, build, reviews, τελικός έλεγχος, deploy. Ξεκίνα με /new-site.
+description: "Runbook για να φτιαχτεί νέο site κουρείου από το template: νέο repo, intake με τον πελάτη, build, reviews, τελικός έλεγχος, deploy. Ξεκίνα με /new-site."
 ---
 
 # Νέο site από το template

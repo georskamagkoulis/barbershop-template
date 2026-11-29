@@ -1,6 +1,6 @@
 ---
 name: seo-max-audit
-description: Exhaustive on-page and technical SEO audit of the built site: head tags, HTML structure, headings, images and alt text, ARIA and accessibility, structured data, local SEO, speed, sitemap and robots. Use for 'SEO', 'seo maxing', 'check my site for Google'.
+description: "Exhaustive on-page and technical SEO audit of the built site: head tags, HTML structure, headings, images and alt text, ARIA and accessibility, structured data, local SEO, speed, sitemap and robots. Use for 'SEO', 'seo maxing', 'check my site for Google'."
 ---
 
 # SEO max audit

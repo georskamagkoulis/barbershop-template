@@ -1,6 +1,6 @@
 ---
 name: client-intake
-description: Ερωτηματολόγιο και κανόνες για να μαζευτούν τα στοιχεία ενός νέου κουρείου και να γραφτούν στα data/site.json, data/theme.json και assets-inbox/. Χρησιμοποίησέ το στην αρχή κάθε νέου site.
+description: "Ερωτηματολόγιο και κανόνες για να μαζευτούν τα στοιχεία ενός νέου κουρείου και να γραφτούν στα data/site.json, data/theme.json και assets-inbox/. Χρησιμοποίησέ το στην αρχή κάθε νέου site."
 ---
 
 # Client intake

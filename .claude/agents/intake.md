@@ -1,6 +1,6 @@
 ---
 name: intake
-description: Παίρνει συνέντευξη από τον πελάτη (ή από τον Skam για λογαριασμό του πελάτη) και γεμίζει data/site.json, data/theme.json και assets-inbox/. Χρησιμοποίησέ τον για κάθε νέο site, πριν χτιστεί οτιδήποτε.
+description: "Παίρνει συνέντευξη από τον πελάτη (ή από τον Skam για λογαριασμό του πελάτη) και γεμίζει data/site.json, data/theme.json και assets-inbox/. Χρησιμοποίησέ τον για κάθε νέο site, πριν χτιστεί οτιδήποτε."
 tools: Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion
 model: sonnet
 ---
