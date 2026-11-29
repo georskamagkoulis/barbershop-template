@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src {{csp.imgSrc}}; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{{brand.service}} {{address.city}} | {{brand.name}}</title>
+  <meta name="description" content="{{seo.homeDescription}}">
+{{> head}}
+  <meta property="og:title" content="{{brand.name}} · {{brand.service}} {{address.city}}">
+  <meta property="og:description" content="{{seo.homeDescription}}">
+
+  <link rel="preload" href="{{hero.poster.webp}}" as="image" type="image/webp" fetchpriority="high">
+{{> assets}}
+  <script type="application/ld+json">
+{{jsonld}}
+  </script>
+</head>
+<body class="is-dark">
+{{> header}}
+
+  <main id="main" tabindex="-1">
+    <section class="hero hero--cover theme-ink">
+      <!-- v4 hero video: poster is the LCP image; video src is set by JS after window load (autoplay allowed only) -->
+      <div class="hero__bg" data-video-wrap data-video data-state="poster">
+        <picture class="hero__poster">
+          <source srcset="{{hero.poster.webp}}" type="image/webp">
+          <img src="{{hero.poster.jpg}}" width="{{hero.width}}" height="{{hero.height}}" alt="{{hero.poster.alt}}" fetchpriority="high" decoding="async">
+        </picture>{{hero.video.html}}
+      </div>
+      <div class="wrap hero__grid">
+        <div class="hero__content">
+          <p class="label hero__kicker">{{hero.kicker}}</p>
+          <h1 class="display hero__title">{{hero.titleHtml}}</h1>
+          <p class="hero__lead">{{hero.lead}} Κούρεμα {{prices.haircut.price}}&nbsp;€.</p>
+          <div class="hero__actions">
+            <a class="btn btn--book btn--block" href="{{links.booking}}" target="_blank" rel="noopener" data-hide-bar>Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden"> (ανοίγει σε νέα καρτέλα)</span></a>
+            <a class="icon-link" href="tel:{{phone.tel}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Πάρε τηλέφωνο: {{phone}}</a>
+            <p class="open-status" data-open-status="{{hours.statusData}}"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pages -->
+    <section class="section theme-charcoal" aria-labelledby="pages-title">
+      <div class="wrap">
+        <h2 class="visually-hidden" id="pages-title">Σελίδες</h2>
+        <ul role="list" class="index-list">
+          <li><a class="index-link" href="prices.html"><span class="label index-link__no" aria-hidden="true">01</span><span class="display index-link__title">Τιμές</span><span class="index-link__meta">Από {{prices.min}}&nbsp;€</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="index-link" href="work.html"><span class="label index-link__no" aria-hidden="true">02</span><span class="display index-link__title">Δουλειά</span><span class="index-link__meta">{{copy.workMeta}}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="index-link" href="visit.html"><span class="label index-link__no" aria-hidden="true">03</span><span class="display index-link__title">Επίσκεψη</span><span class="index-link__meta">{{address.street}}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+{{rating.section}}
+{{> band}}
+  </main>
+
+{{> footer}}
+</body>
+</html>

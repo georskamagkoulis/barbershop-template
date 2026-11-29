@@ -1,0 +1,116 @@
+{
+  "website": {
+    "url": "https://example.github.io/demo-barbershop/"
+  },
+
+  "brand": {
+    "name": "Demo Barber Shop",
+    "shortName": "Demo Barber",
+    "tagline": "Stay Sharp",
+    "owner": "ο Γιώργος",
+    "service": "Κουρείο"
+  },
+
+  "seo": {
+    "homeDescription": "Κουρείο στην Πόλη: fades, σχέδια με ξυράφι και περιποίηση γενειάδας. Κούρεμα από 10 €. Κλείσε ώρα online ή τηλεφωνικά.",
+    "workDescription": "Δείγματα δουλειάς από το Demo Barber Shop στην Πόλη: skin fades, tapers και σχέδια με ξυράφι."
+  },
+
+  "hero": {
+    "kicker": "Περιοχή, Πόλη",
+    "titleLines": ["Fade, ξυράφι", "και γένια", "στην Πόλη."],
+    "lead": "Κλείνεις ώρα online, κάθεσαι στην καρέκλα, φεύγεις φρέσκος.",
+    "poster": { "jpg": "assets/hero/hero-poster.jpg", "webp": "assets/hero/hero-poster.webp", "alt": "" },
+    "video": ""
+  },
+
+  "logo": {
+    "onDark": "assets/img/logo-white.svg",
+    "onLight": "assets/img/logo-dark.svg",
+    "width": 480,
+    "height": 214
+  },
+
+  "shareImage": {
+    "path": "assets/hero/hero-poster.jpg",
+    "alt": "Το εσωτερικό του κουρείου Demo Barber Shop"
+  },
+
+  "phone": "210 0000000",
+  "phoneCountryCode": "+30",
+
+  "address": {
+    "street": "Οδός Παράδειγμα 1",
+    "postalCode": "10000",
+    "city": "Πόλη",
+    "area": "Περιοχή",
+    "country": "GR",
+    "geo": { "lat": 37.9838, "lng": 23.7275 }
+  },
+
+  "links": {
+    "booking": "https://example.com/book",
+    "bookingName": "Booking",
+    "reviews": "https://example.com/reviews",
+    "instagram": "https://www.instagram.com/example/",
+    "tiktok": ""
+  },
+
+  "rating": {
+    "show": false,
+    "score": "5.0",
+    "count": 1,
+    "source": "Google",
+    "checked": "01/01/2026"
+  },
+
+  "payment": "Μετρητά, κάρτα",
+
+  "prices": {
+    "haircut": { "name": "Κούρεμα",              "minutes": 30, "price": 10 },
+    "beard":   { "name": "Περιποίηση γενειάδας", "minutes": 15, "price": 5 },
+    "combo":   { "name": "Κούρεμα + γενειάδα",   "minutes": 40, "price": 13 }
+  },
+
+  "gallery": [
+    { "file": "assets/gallery/cut-01.jpg", "layout": "span", "alt": "Παράδειγμα φωτογραφίας: προφίλ με skin fade", "caption": "Καθαρό γύρω γύρω" },
+    { "file": "assets/gallery/cut-02.jpg", "layout": "std",  "alt": "Παράδειγμα φωτογραφίας: taper fade στον σβέρκο", "caption": "Σβέρκος στη θέση του" },
+    { "file": "assets/gallery/cut-03.jpg", "layout": "std",  "alt": "Παράδειγμα φωτογραφίας: σχέδιο με ξυράφι", "caption": "Υπογραφή με το ξυράφι" },
+    { "file": "assets/gallery/cut-04.jpg", "layout": "wide", "alt": "Παράδειγμα φωτογραφίας: κούρεμα και γένια", "caption": "Fade και γένια" },
+    { "file": "assets/gallery/cut-05.jpg", "layout": "wide", "alt": "Παράδειγμα φωτογραφίας: μακριά μαλλιά με taper", "caption": "Μαλλί πίσω, γένι σε τάξη" }
+  ],
+
+  "copy": {
+    "pricesTitle": "Τι κάνουμε, πόσο κάνει",
+    "workTitle": "Από την καρέκλα μας",
+    "workIntro": ["Skin fades, tapers και σχέδια. Όλα από τα χέρια του κουρέα, εδώ στην Πόλη."],
+    "workMeta": "Skin fades, tapers, σχέδια με ξυράφι",
+    "visitTitle": "Πού θα μας βρεις",
+    "bandTitleLines": ["Τι περιμένεις;", "Κλείσε ώρα."],
+    "bandLead": "Διαλέγεις ώρα online και τα υπόλοιπα τα αναλαμβάνουμε εμείς.",
+    "notFoundTitle": "Εδώ δεν κόβουμε τίποτα.",
+    "notFoundText": "Η σελίδα που ψάχνεις δεν υπάρχει ή άλλαξε διεύθυνση."
+  },
+
+  "privacy": {
+    "updated": "01/01/2026",
+    "hosting": "GitHub Pages της GitHub, Inc."
+  },
+
+  "analytics": {
+    "goatcounterCode": ""
+  },
+
+  "closures": [],
+  "closuresSheetCsv": "",
+
+  "hours": {
+    "Mon": [],
+    "Tue": ["10:00-14:00", "17:00-21:00"],
+    "Wed": ["10:00-14:30"],
+    "Thu": ["10:00-14:00", "17:00-21:00"],
+    "Fri": ["10:00-14:00", "17:00-21:00"],
+    "Sat": ["10:00-16:00"],
+    "Sun": []
+  }
+}

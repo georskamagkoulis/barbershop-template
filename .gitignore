@@ -1,0 +1,19 @@
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Built by "npm run build" (and by the GitHub Action on every deploy). Edit src/ and data/ instead.
+/*.html
+/sitemap.xml
+/robots.txt
+/manifest.webmanifest
+/css/theme.css
+
+# working docs of a project (not part of the site)
+brief.md
+content.md
+design-system.md
+source-media/

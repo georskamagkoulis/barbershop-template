@@ -1,0 +1,29 @@
+{
+  "$comment": "Describes data/theme.json: colours and the font pair. build.mjs also checks that the colours are readable (WCAG contrast).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fontPreset", "colors", "heroOverlay"],
+  "properties": {
+    "fontPreset": { "enum": ["editorial", "heritage", "street"] },
+    "heroOverlay": { "type": "number", "minimum": 0.3, "maximum": 0.85 },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paper", "paperDeep", "ink", "charcoal", "surface", "muted", "hairline", "inkMuted", "inkHairline", "accent", "accentPress", "accentContrast"],
+      "properties": {
+        "paper":          { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "paperDeep":      { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "ink":            { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "charcoal":       { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "surface":        { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "muted":          { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "hairline":       { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "inkMuted":       { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "inkHairline":    { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent":         { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accentPress":    { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accentContrast": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    }
+  }
+}

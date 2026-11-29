@@ -1,0 +1,18 @@
+{
+  "fontPreset": "editorial",
+  "colors": {
+    "paper": "#F2EDE4",
+    "paperDeep": "#E2DACB",
+    "ink": "#14110F",
+    "charcoal": "#1C1814",
+    "surface": "#241F1A",
+    "muted": "#5A5A56",
+    "hairline": "#D6D5CF",
+    "inkMuted": "#A8A096",
+    "inkHairline": "#2E2822",
+    "accent": "#B8955A",
+    "accentPress": "#9C7C45",
+    "accentContrast": "#14110F"
+  },
+  "heroOverlay": 0.64
+}

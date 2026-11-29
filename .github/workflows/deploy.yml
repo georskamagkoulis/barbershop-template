@@ -1,0 +1,67 @@
+# Tests the site, builds it with "npm run build" and publishes it to GitHub Pages.
+# Only the public files are published (pages, css, js, assets, sitemap, robots, manifest),
+# so src/, data/, tests/ and the build scripts are not reachable on the live site.
+#
+# One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:          # on PRs: test and build only (catches mistakes before merging)
+  workflow_dispatch:     # "Run workflow" button in the Actions tab
+  schedule:
+    # Every hour (at minute 17): picks up holidays added to the Google Sheet, and removes
+    # holidays that have ended. GitHub may run it a few minutes late; that is fine here.
+    # Note: GitHub pauses scheduled runs if the repo has no activity for 60 days (it emails you).
+    - cron: '17 * * * *'
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Build pages from src/ and data/
+        run: npm run build
+
+      - name: Audit the site (SEO, structure, security, weight). A FAIL stops the deploy.
+        run: npm run audit
+
+      - name: Collect the public files
+        run: |
+          mkdir _site
+          cp *.html sitemap.xml robots.txt manifest.webmanifest _site/
+          cp -r css js assets _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

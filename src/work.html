@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src {{csp.imgSrc}}; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Δουλειά: fades και σχέδια | {{brand.name}}, {{address.city}}</title>
+  <meta name="description" content="{{seo.workDescription}}">
+{{> head}}
+  <meta property="og:title" content="Δουλειά · {{brand.name}}">
+  <meta property="og:description" content="{{seo.workDescription}}">
+
+{{> assets}}
+</head>
+<body class="is-dark">
+{{> header}}
+
+  <main id="main" tabindex="-1">
+    <section class="page-head theme-ink" aria-labelledby="work-title">
+      <div class="wrap">
+        <p class="label hero__kicker">Δουλειά</p>
+        <h1 class="display page-head__title" id="work-title">{{copy.workTitle}}</h1>
+        {{copy.workIntroHtml}}
+      </div>
+    </section>
+
+    <section class="section theme-charcoal">
+      <div class="wrap">
+        <ul role="list" class="sheet">
+{{gallery.html}}
+          </ul>
+          {{social.workLink}}
+      </div>
+    </section>
+
+{{> band}}
+  </main>
+
+{{> footer}}
+</body>
+</html>

@@ -1,45 +1,73 @@
-# SALA Barber Shop
+# Barbershop template
 
-Στατική σελίδα: HTML + CSS + λίγη JavaScript. Ανοίγεις το `index.html` με διπλό κλικ.
-Το design ακολουθεί την κάρτα του καταστήματος: ασπρόμαυρο, μαύρο προς λευκό με θόρυβο (grain), λογότυπο SALA.
+Πρότυπο για γρήγορα, ασφαλή sites κουρείων. Βασίζεται στη δομή του Afra's Chop Shop: όλα τα στοιχεία σε αρχεία δεδομένων, κοινά κομμάτια σελίδας (partials), build χωρίς εξαρτήσεις, tests και audit που τρέχουν πριν από κάθε ανέβασμα.
 
-## Design
-- Χρώματα: στο `:root` του `styles.css` (ασπρόμαυρη παλέτα). Οι σκούρες ενότητες έχουν την κλάση `theme-dark`, ο θόρυβος την κλάση `grain`.
-- Γραμματοσειρές: φάκελος `fonts/` (Cinzel και EB Garamond, άδεια SIL OFL, τοπικά για ταχύτητα και ασφάλεια).
-- Λογότυπο και εικονίδια: σύμβολα SVG στην αρχή του `<body>` στο `index.html` (`#logo-sala`, `#swoosh`, `#i-pin`, `#i-phone`, `#i-insta`).
-  Το λογότυπο είναι προσέγγιση της κάρτας. Αν ο γραφίστας δώσει το πρωτότυπο (SVG), αντικατάστησε το `<symbol id="logo-sala">`.
+## Νέο site για πελάτη (π.χ. SALA)
 
-## Κρατήσεις με διαθεσιμότητα (Cal.com)
-Η φόρμα δείχνει ημέρες και ελεύθερες ώρες ως κουμπιά. Η διαθεσιμότητα έρχεται από το Cal.com (δωρεάν).
-1. Λογαριασμός στο cal.com ανά κατάστημα (ή ένας για όλα).
-2. Ένα Event Type ανά υπηρεσία με τη σωστή διάρκεια (30/20/45 λεπτά) και το ωράριο στο Availability.
-3. Στο `script.js`, στο `BOOKING`: `username` ανά κατάστημα και `slug` ανά υπηρεσία
-   (από το link: `cal.com/sala-kentro/kourema` -> username `sala-kentro`, slug `kourema`).
-4. Δοκίμασε μια κράτηση. Το ραντεβού εμφανίζεται στο ημερολόγιο Cal.com και ο πελάτης παίρνει email.
+1. Φτιάξε repo από αυτό το template (στο GitHub: Settings → ✔ Template repository, μία φορά):
+   ```bash
+   gh repo create sala-site --template georskamagkoulis/barbershop-template --private --clone
+   cd sala-site
+   ```
+2. Άνοιξε Claude Code μέσα στον φάκελο και γράψε `/new-site`. Η ροή:
+   **intake** (ρωτά χρώματα, στυλ, φωτογραφίες, logo, ώρες, τηλέφωνο) → **builder** → **reviewer** → προεπισκόπηση → **final-reviewer** (SEO, ασφάλεια, ταχύτητα) → ανέβασμα.
+   Στο τέλος κάθε φάσης σταματά και ζητά έγκριση.
+3. Αν θες χωρίς agents: γέμισε `data/site.json` και `data/theme.json` στο χέρι, ρίξε τις εικόνες στο `assets/`, τρέξε `npm run build`.
 
-Όσο το `username` είναι κενό, η φόρμα είναι σε **λειτουργία δοκιμής**: οι ώρες βγαίνουν από το `demoHours`
-και η κράτηση στέλνεται με WhatsApp (χωρίς έλεγχο για ήδη κλεισμένες ώρες).
+Το Claude Code διαβάζει αυτόματα το `CLAUDE.md` και τα `.claude/agents` και `.claude/skills` του repo. Ο `intake` χρειάζεται συζήτηση: τρέχει στην κύρια συνεδρία (μέσω `/new-site`, ή `claude --agent intake` αν η έκδοσή σου το υποστηρίζει).
 
-## Τι αλλάζεις (ψάξε το ONOMA, ΠΟΛΗ, 210 000, Οδός, example.gr, Όνομα 1)
-1. `index.html`: όνομα, πόλη, τηλέφωνα, διευθύνσεις, ωράρια, τιμές, links (Instagram, Google κριτικές), canonical και og:url (το domain σου).
-2. Το JSON-LD στο head πρέπει να ταιριάζει ΑΚΡΙΒΩΣ με όσα φαίνονται στη σελίδα (NAP).
-3. `script.js`: `WHATSAPP_NUMBER` (π.χ. 306912345678).
-4. `styles.css`: χρώματα στο `:root`.
+## Αλλαγές στα στοιχεία
 
-## Εικόνες που χρειάζονται (φάκελος `images/`)
-- `hero.jpg` (1920x1080, κάτω από 300 KB)
-- `share.jpg` (1200x630, για κοινοποίηση)
-- `work-1.jpg` έως `work-6.jpg` (600x600, WebP ή JPG)
-Ονόματα: μόνο λατινικά, μικρά, με παύλες.
+Edit το `data/site.json` (στο github.com με το μολύβι, ή τοπικά), commit, push στο `main`. Το GitHub Action τρέχει tests, build, audit και ανεβάζει σε ~1 λεπτό. Αν κάτι είναι λάθος (κόμμα, ώρα `9-14`, link χωρίς https), το build αποτυγχάνει με μήνυμα και το live site μένει όπως ήταν.
 
-## Πριν ανεβάσεις
-- [ ] Τηλέφωνα, διευθύνσεις, τιμές ελεγμένα με το χέρι
-- [ ] Δοκιμή σε 2-3 κινητά
-- [ ] Alt σε όλες τις εικόνες που βάζεις
-- [ ] Πραγματική πολιτική απορρήτου
-- [ ] Τρέξε τον security-reviewer
-- [ ] Αν βάλεις analytics ή χάρτη: cookie banner
+| Αλλάζω | Πού |
+|---|---|
+| Τηλέφωνο, διεύθυνση, ώρες, τιμές, links, κείμενα, φωτογραφίες | `data/site.json` |
+| Αργίες / ειδικά ωράρια | `closures` στο `data/site.json` (ή Google Sheet με `closuresSheetCsv`) |
+| Χρώματα, γραμματοσειρές (`editorial`, `heritage`, `street`) | `data/theme.json` |
+| Αν η βαθμολογία φαίνεται | `rating.show` (μόνο αν είναι πραγματική) |
 
-## Ανέβασμα
-GitHub Pages, Netlify ή Cloudflare Pages: ανεβάζεις τον φάκελο και δείχνεις το domain.
-Σημείωση: το CSP μπήκε ως meta tag. Τα headers του hosting (π.χ. `_headers` στο Netlify) είναι ισχυρότερα.
+Αργίες, παράδειγμα:
+```json
+"closures": [
+  { "from": "2026-12-24", "to": "2026-12-26", "note": "Χριστούγεννα" },
+  { "from": "2026-12-31", "to": "2026-12-31", "note": "Παραμονή Πρωτοχρονιάς", "hours": ["09:00-14:00"] }
+]
+```
+Χωρίς `hours` = κλειστά. Οι λήξασες εξαφανίζονται μόνες τους (το site ξαναχτίζεται κάθε ώρα). **Μπλόκαρε τις ίδιες μέρες και στο σύστημα κρατήσεων.**
+
+## Τι ελέγχεται αυτόματα
+
+- **Schema** (`data/*.schema.json`): κάθε πεδίο υπάρχει, σωστός τύπος και μέγεθος, σύνδεσμοι μόνο `https://`, άγνωστο πεδίο = λάθος.
+- **Θέμα**: το build αρνείται χρώματα με χαμηλή αντίθεση (WCAG).
+- **Εικόνες**: αρχείο που λείπει σταματά το build· width/height διαβάζονται από το αρχείο.
+- **Escaping (XSS)**: κάθε τιμή περνά από escape· το JSON-LD γράφεται με `JSON.stringify`.
+- **`npm test`**: 23 tests. **`npm run audit`**: SEO, δομή, alt, ARIA, JSON-LD, CSP και εξωτερικοί πόροι, inline scripts, sinks XSS, secrets, workflow, βάρος. **`npm run release-check`**: και υπολείμματα του demo.
+
+Τι δεν ελέγχεται από κώδικα (χειροκίνητα, βλ. `.claude/skills/new-site`): Search Console, Google Business Profile, πραγματικό κινητό, 2FA στο GitHub, Enforce HTTPS.
+
+## Δομή
+
+```
+data/site.json, theme.json      στοιχεία και θέμα (+ *.schema.json)
+src/*.html, src/partials/       σελίδες με {{placeholders}} και κοινά κομμάτια
+build.mjs, build-helpers.mjs    build (μόνο Node ≥ 18), validate.mjs, fonts.mjs
+css/main.css, js/               εμφάνιση και λίγη JS (μόνο βελτίωση)
+assets/                         fonts (self-hosted), εικόνες, εικονίδια
+assets-inbox/                   πρωτότυπο υλικό πελάτη (δεν ανεβαίνει)
+scripts/audit.mjs, screenshots.py
+tests/                          tests (npm test)
+.claude/                        agents και skills της ομάδας
+.github/                        workflow (test, build, audit, deploy) και Dependabot
+```
+Τα τελικά αρχεία (`index.html`, …, `css/theme.css`, `manifest.webmanifest`) **δεν** μπαίνουν στο git: τα φτιάχνει το build.
+
+## Ασφάλεια και όρια του GitHub Pages
+
+Καμία φόρμα, κανένα cookie, κανένα εξωτερικό script ή font, CSP χωρίς `unsafe-*`. Το GitHub Pages όμως δεν επιτρέπει δικά σου HTTP headers (`X-Frame-Options`, HSTS, `frame-ancestors`): η CSP μπαίνει με `<meta>`. Για πλήρη headers χρησιμοποίησε Cloudflare Pages ή Netlify με αρχείο `_headers`. Αναλυτικά: `.claude/skills/security-owasp`.
+
+## Σημειώσεις
+- Οι γραμματοσειρές (Manrope, Noto Serif Display, EB Garamond, Fira Sans Extra Condensed) είναι SIL OFL (`assets/fonts/OFL.txt`).
+- Οι εικόνες στο `assets/` είναι **placeholders**· το `npm run release-check` αποτυγχάνει μέχρι να αντικατασταθούν.
+- Το παλιό draft SALA (σελίδα με κρατήσεις Cal.com και δύο καταστήματα) υπάρχει στο ιστορικό του git (commit `cc2887c`).
+- Το GitHub σταματά τα προγραμματισμένα runs μετά από 60 μέρες χωρίς δραστηριότητα στο repo.

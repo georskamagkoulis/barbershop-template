@@ -1,0 +1,15 @@
+{
+  "name": "barbershop-template",
+  "private": true,
+  "description": "Template for fast, secure, data-driven barbershop websites. Pages are built from src/ + data/site.json + data/theme.json.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "audit": "node scripts/audit.mjs",
+    "release-check": "node scripts/audit.mjs --release"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
