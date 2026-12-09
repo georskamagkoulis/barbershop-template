@@ -6,9 +6,11 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import http from 'node:http';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+// fileURLToPath, not .pathname: on Windows .pathname gives "/C:/...", which is not a usable path.
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const realData = JSON.parse(readFileSync(join(ROOT, 'data/site.json'), 'utf8'));
 const PAGES = ['index.html', 'prices.html', 'work.html', 'visit.html', 'privacy.html', '404.html'];
 

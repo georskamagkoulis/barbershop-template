@@ -12,8 +12,10 @@ import { readFileSync, readdirSync, existsSync, statSync, mkdtempSync } from 'no
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+// fileURLToPath, not .pathname: on Windows .pathname gives "/C:/...", which is not a usable path.
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const RELEASE = process.argv.includes('--release');
 const site = JSON.parse(readFileSync(join(ROOT, 'data/site.json'), 'utf8'));
 
