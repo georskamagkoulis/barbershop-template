@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src {{csp.imgSrc}}; style-src 'self'; script-src 'self'; font-src 'self'; connect-src {{bookingApi.url}}; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Κλείσε ώρα online | {{brand.name}}, {{address.city}}</title>
+  <meta name="description" content="Κλείσε ώρα στο {{brand.name}}, {{address.city}}: διάλεξε υπηρεσία, ημέρα και μία από τις ελεύθερες ώρες. Χωρίς λογαριασμό.">
+{{> head}}
+  <meta property="og:title" content="Κλείσε ώρα · {{brand.name}}">
+  <meta property="og:description" content="Διάλεξε υπηρεσία, ημέρα και ελεύθερη ώρα στο {{brand.name}}.">
+
+{{> assets}}
+  <script src="{{asset.bookJs}}" defer></script>
+</head>
+<body class="is-dark">
+{{> header}}
+
+  <main id="main" tabindex="-1">
+    <section class="page-head theme-ink" aria-labelledby="book-title">
+      <div class="wrap">
+        <p class="label hero__kicker">Κράτηση</p>
+        <h1 class="display page-head__title" id="book-title">Κλείσε ώρα</h1>
+      </div>
+    </section>
+
+    <section class="section theme-charcoal" data-hide-bar>
+      <div class="wrap booking">
+        <!-- Shown when JavaScript is off or the booking service cannot be reached. -->
+        <p class="intro booking__fallback" data-booking-fallback>Για να κλείσεις ώρα online χρειάζεται JavaScript. Μπορείς να πάρεις τηλέφωνο στο <a href="tel:{{phone.tel}}">{{phone}}</a>.</p>
+
+        <!-- form-action 'none' in the CSP: the form is never sent by the browser itself,
+             js/book.js sends it to the booking API with fetch. -->
+        <form class="booking__form" data-booking data-api="{{bookingApi.url}}" data-shop="{{bookingApi.shopSlug}}" novalidate hidden>
+          <fieldset class="booking__step">
+            <legend class="label booking__legend">1. Υπηρεσία</legend>
+            <div class="choices" data-services></div>
+          </fieldset>
+
+          <fieldset class="booking__step">
+            <legend class="label booking__legend">2. Ημέρα</legend>
+            <div class="choices choices--days" data-days></div>
+          </fieldset>
+
+          <fieldset class="booking__step">
+            <legend class="label booking__legend">3. Ώρα</legend>
+            <div class="choices choices--times" data-times></div>
+            <p class="booking__status" data-status role="status" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="booking__step">
+            <legend class="label booking__legend">4. Τα στοιχεία σου</legend>
+            <div class="fields">
+              <label class="field">
+                <span class="field__label">Όνομα</span>
+                <input class="field__input" name="fullName" type="text" autocomplete="name" maxlength="100" required>
+              </label>
+              <label class="field">
+                <span class="field__label">Τηλέφωνο</span>
+                <input class="field__input" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+              </label>
+              <label class="field">
+                <span class="field__label">Email</span>
+                <input class="field__input" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="btn btn--book btn--block" type="submit" data-submit>Κλείσε το ραντεβού</button>
+          <p class="booking__error" data-error role="alert"></p>
+          <p class="booking__privacy">Τα στοιχεία σου χρησιμοποιούνται μόνο για το ραντεβού. Δες την <a href="privacy.html">πολιτική απορρήτου</a>.</p>
+        </form>
+
+        <div class="booking__done" data-done tabindex="-1" hidden>
+          <h2 class="display h2">Το ραντεβού σου κλείστηκε</h2>
+          <p class="intro" data-done-text></p>
+          <p class="intro">Αν δεν μπορείς να έρθεις, πάρε μας τηλέφωνο στο <a href="tel:{{phone.tel}}">{{phone}}</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{{> footer}}
+</body>
+</html>

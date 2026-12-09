@@ -7,7 +7,7 @@
           <p class="band__lead">{{hours.openDays}}.<br>{{copy.bandLead}}</p>
         </div>
         <div class="band__cta">
-          <a class="btn btn--book btn--invert btn--block" href="{{links.booking}}" target="_blank" rel="noopener">Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden"> (ανοίγει σε νέα καρτέλα)</span></a>
+          <a class="btn btn--book btn--invert btn--block" href="{{booking.href}}"{{booking.newTab}}>Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg>{{booking.newTabNote}}</a>
           <a class="band__call" href="tel:{{phone.tel}}">ή πάρε στο {{phone}}</a>
         </div>
       </div>

@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src {{csp.imgSrc}}; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Τιμές κουρέματος | {{brand.name}}, {{address.city}}</title>
-  <meta name="description" content="Τιμές στο {{brand.name}}, {{address.city}}: από {{prices.min}} € έως {{prices.max}} €. Κούρεμα {{prices.haircut.price}} €. Κλείσε ώρα online στο {{links.bookingName}}.">
+  <meta name="description" content="Τιμές στο {{brand.name}}, {{address.city}}: από {{prices.min}} € έως {{prices.max}} €. Κούρεμα {{prices.haircut.price}} €. Κλείσε ώρα {{booking.where}}.">
 {{> head}}
   <meta property="og:title" content="Τιμές · {{brand.name}}">
   <meta property="og:description" content="Κούρεμα {{prices.haircut.price}} €. Όλες οι τιμές και κράτηση online.">
@@ -30,7 +30,7 @@
           <ul role="list" class="board">
 {{prices.board}}
           </ul>
-          <a class="btn btn--book btn--block board__cta" href="{{links.booking}}" target="_blank" rel="noopener">Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden"> (ανοίγει σε νέα καρτέλα)</span></a>
+          <a class="btn btn--book btn--block board__cta" href="{{booking.href}}"{{booking.newTab}}>Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg>{{booking.newTabNote}}</a>
           <p class="board__note">{{payment}}.</p>
         </div>
       </div>

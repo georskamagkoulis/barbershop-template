@@ -19,7 +19,7 @@
           <p>{{address.street}}, {{address.postalCode}} {{address.city}} ({{address.area}})</p>
           <p><a href="tel:{{phone.tel}}">{{phone}}</a></p>
         </address>
-        <p><a href="{{links.booking}}" target="_blank" rel="noopener">Κλείσε ώρα στο {{links.bookingName}}<span class="visually-hidden"> (ανοίγει σε νέα καρτέλα)</span></a></p>
+        <p><a href="{{booking.href}}"{{booking.newTab}}>{{booking.footerText}}{{booking.newTabNote}}</a></p>
       </div>
       <div>
         <h2 class="label site-footer__title">Ωράριο</h2>
@@ -37,7 +37,7 @@
 
   <!-- Sticky booking bar (mobile) -->
   <div class="bookbar" role="region" aria-label="Γρήγορη κράτηση" data-bookbar>
-    <a class="btn btn--book bookbar__book" href="{{links.booking}}" target="_blank" rel="noopener">Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden"> (ανοίγει σε νέα καρτέλα)</span></a>
+    <a class="btn btn--book bookbar__book" href="{{booking.href}}"{{booking.newTab}}>Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg>{{booking.newTabNote}}</a>
     <a class="btn-square bookbar__call" href="tel:{{phone.tel}}" aria-label="Τηλεφώνησε στο {{phone}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
   </div>
   <img id="clipper" src="assets/img/clipper.svg" alt="" aria-hidden="true" width="18" height="42">

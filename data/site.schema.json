@@ -147,6 +147,14 @@
       "type": "object", "additionalProperties": false, "required": ["goatcounterCode"],
       "properties": { "goatcounterCode": { "type": "string", "pattern": "^[a-z0-9-]*$" } }
     },
+    "bookingApi": {
+      "$comment": "Optional. With a url, the site gets its own booking page (book.html) that talks to the booking-system API, and every 'Κλείσε ώρα' button goes there instead of links.booking.",
+      "type": "object", "additionalProperties": false, "required": ["url", "shopSlug"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^$|^https://[a-z0-9.-]+(:[0-9]{2,5})?$|^http://localhost:[0-9]{2,5}$", "patternHint": "should be the API address with no path and no / at the end, e.g. https://api.example.com (http only for localhost)" },
+        "shopSlug": { "type": "string", "pattern": "^$|^[a-z0-9-]{2,60}$", "patternHint": "should be the shop's id in the booking API, e.g. demo-barber" }
+      }
+    },
     "closures": { "type": "array" },
     "closuresSheetCsv": { "type": "string", "pattern": "^$|^https://docs\\.google\\.com/" },
     "hours": { "type": "object" }

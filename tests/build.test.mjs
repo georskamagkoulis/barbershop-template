@@ -269,3 +269,87 @@ test('images get their real width and height from the files', () => {
   const work = result.read('work.html');
   assert.match(work, /src="assets\/gallery\/cut-01\.jpg" width="477" height="232"/);
 });
+
+// ---------------------------------------------------------------------------
+// Own booking page (bookingApi)
+// ---------------------------------------------------------------------------
+
+const API = 'https://api.example.com';
+function withBookingApi(url = API, shopSlug = 'demo-barber') {
+  return { ...realData, bookingApi: { url, shopSlug } };
+}
+const OTHER_PAGES = PAGES;   // every page except book.html
+
+test('without bookingApi there is no book.html and the buttons open links.booking in a new tab', () => {
+  const result = build(realData);
+  assert.ok(result.ok, result.output);
+  assert.ok(!result.files.includes('book.html'), 'book.html must not exist without bookingApi.url');
+  assert.doesNotMatch(result.read('sitemap.xml'), /book\.html/);
+  const index = result.read('index.html');
+  assert.ok(index.includes('href="' + realData.links.booking + '" target="_blank" rel="noopener"'));
+  assert.doesNotMatch(index, /href="book\.html"/);
+  assert.match(result.read('privacy.html'), /Δεν υπάρχουν φόρμες/);
+});
+
+test('an empty bookingApi.url changes nothing', () => {
+  const result = build(withBookingApi('', ''));
+  assert.ok(result.ok, result.output);
+  assert.ok(!result.files.includes('book.html'));
+});
+
+test('with bookingApi: book.html is built and every button goes there in the same tab', () => {
+  const result = build(withBookingApi());
+  assert.ok(result.ok, result.output);
+  assert.ok(result.files.includes('book.html'));
+  assert.doesNotMatch(result.read('book.html'), /\{\{|\}\}/);
+  for (const file of OTHER_PAGES) {
+    const html = result.read(file);
+    assert.doesNotMatch(html, new RegExp(realData.links.booking.replaceAll('.', '\\.')), file + ' still links to links.booking');
+    for (const m of html.matchAll(/<a [^>]*href="[^"]*book\.html"[^>]*>/g)) {
+      assert.doesNotMatch(m[0], /target="_blank"/, file + ': the booking page opens in the same tab');
+    }
+  }
+  assert.match(result.read('index.html'), /href="book\.html"/);
+  assert.match(result.read('404.html'), new RegExp('href="' + new URL(realData.website.url).pathname + 'book\\.html"'));
+  assert.match(result.read('sitemap.xml'), /book\.html/);
+  assert.equal(jsonLd(result.read('index.html')).potentialAction.target, realData.website.url + 'book.html');
+});
+
+test('with bookingApi: only book.html may connect, and only to the API address', () => {
+  const result = build(withBookingApi());
+  const book = result.read('book.html');
+  assert.match(book, new RegExp("connect-src " + API.replaceAll('.', '\\.') + ";"));
+  assert.match(book, /form-action 'none'/);
+  assert.match(book, new RegExp('data-api="' + API.replaceAll('.', '\\.') + '" data-shop="demo-barber"'));
+  assert.match(book, /<script src="js\/book\.js\?v=[0-9a-f]{8}" defer><\/script>/);
+  for (const file of OTHER_PAGES) {
+    assert.match(result.read(file), /connect-src 'none'/, file + ' must not be able to connect anywhere');
+  }
+});
+
+test('with bookingApi: the privacy page says what the form collects', () => {
+  const privacy = build(withBookingApi()).read('privacy.html');
+  assert.match(privacy, /φόρμα κράτησης/);
+  assert.match(privacy, /αποθηκεύονται στο σύστημα κρατήσεων του καταστήματος/);
+  assert.doesNotMatch(privacy, /Δεν υπάρχουν φόρμες/);
+  assert.doesNotMatch(privacy, /(χωρίς|δεν έχει|δεν υπάρχουν) φόρμες/i, 'no claim anywhere, meta tags included, that there is no form');
+  assert.doesNotMatch(privacy, new RegExp(realData.links.bookingName));
+});
+
+test('a bookingApi address must be a bare https origin (http only for localhost) with a shop id', () => {
+  for (const bad of ['http://api.example.com', 'https://api.example.com/', 'https://api.example.com/v1', 'javascript:alert(1)']) {
+    const result = build(withBookingApi(bad));
+    assert.equal(result.ok, false, bad + ' should be refused');
+    assert.match(result.output, /bookingApi\.url/);
+    assert.deepEqual(result.files, []);
+  }
+  assert.ok(build(withBookingApi('http://localhost:8080')).ok, 'local testing needs http://localhost');
+
+  const noShop = build(withBookingApi(API, ''));
+  assert.equal(noShop.ok, false);
+  assert.match(noShop.output, /bookingApi\.shopSlug is empty/);
+
+  const badShop = build(withBookingApi(API, 'Demo Barber"><script>'));
+  assert.equal(badShop.ok, false);
+  assert.match(badShop.output, /bookingApi\.shopSlug/);
+});

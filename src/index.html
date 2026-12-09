@@ -35,7 +35,7 @@
           <h1 class="display hero__title">{{hero.titleHtml}}</h1>
           <p class="hero__lead">{{hero.lead}} Κούρεμα {{prices.haircut.price}}&nbsp;€.</p>
           <div class="hero__actions">
-            <a class="btn btn--book btn--block" href="{{links.booking}}" target="_blank" rel="noopener" data-hide-bar>Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden"> (ανοίγει σε νέα καρτέλα)</span></a>
+            <a class="btn btn--book btn--block" href="{{booking.href}}"{{booking.newTab}} data-hide-bar>Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg>{{booking.newTabNote}}</a>
             <a class="icon-link" href="tel:{{phone.tel}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Πάρε τηλέφωνο: {{phone}}</a>
             <p class="open-status" data-open-status="{{hours.statusData}}"></p>
           </div>

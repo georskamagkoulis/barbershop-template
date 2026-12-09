@@ -1420,3 +1420,104 @@ body.is-dark {
 }
 .notice__list li + li { margin-top: var(--space-1); }
 .notice + .site-header--overlay.theme-ink { top: auto; }
+
+/* ---------- 13. Booking page (book.html, only with bookingApi in data/site.json) ---------- */
+/* Choices are real radio buttons, hidden visually but still focusable, with a square "face". */
+.booking { max-width: var(--container-narrow); }
+.booking__step {
+  margin: 0 0 var(--space-12);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.booking__legend {
+  margin-bottom: var(--space-4);
+  padding: 0;
+  color: var(--fg-muted);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.choices--days {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scroll-snap-type: x proximity;
+}
+.choice { position: relative; scroll-snap-align: start; }
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.choice__face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--fg-muted);   /* 3:1 against the background, as form borders need */
+  border-radius: var(--radius);
+  line-height: var(--lh-tight);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.choices--days .choice__face { min-width: 4.25rem; }
+.choice__main { font-weight: 700; font-variant-numeric: tabular-nums; }
+.choice__sub { font-size: var(--step--1); color: var(--fg-muted); }
+.choice input:hover + .choice__face,
+.choice__face:hover { border-color: var(--line); }
+.choice input:checked + .choice__face {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+.choice input:checked + .choice__face .choice__sub { color: var(--muted); }
+.choice input:focus-visible + .choice__face {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.choice input:disabled + .choice__face {
+  cursor: not-allowed;
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.booking__status,
+.booking__privacy {
+  margin-top: var(--space-4);
+  color: var(--fg-muted);
+  font-size: var(--step--1);
+}
+.booking__error:not(:empty) {
+  margin-top: var(--space-4);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.fields { display: grid; gap: var(--space-6); }
+.field { display: grid; gap: var(--space-2); }
+.field__label { font-weight: 700; }
+.field__input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--fg-muted);   /* 3:1 against the background, as form borders need */
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+}
+.field__input:hover { border-color: var(--line); }
+.field__input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--line); }
+
+@media (min-width: 37.5em) {
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fields .field:first-child { grid-column: 1 / -1; }
+}

@@ -228,6 +228,7 @@ values['asset.fontPreloads'] = [...preset.display.preload, ...preset.text.preloa
 values['asset.css'] = fingerprint('css/main.css');
 values['asset.js'] = fingerprint('js/main.js');
 values['asset.hoursJs'] = fingerprint('js/hours.js');
+values['asset.bookJs'] = fingerprint('js/book.js');
 
 // Visitor statistics with GoatCounter (no cookies). Switched off while analytics.goatcounterCode is "".
 const gcCode = site.analytics.goatcounterCode;
@@ -249,6 +250,54 @@ if (gcCode === '') {
     'με την υπηρεσία GoatCounter. Δεν χρησιμοποιεί cookies, δεν αποθηκεύει τίποτα στη συσκευή σου ' +
     'και δεν κρατά τη διεύθυνση IP σου. Βλέπουμε μόνο συνολικούς αριθμούς (π.χ. ποια σελίδα, ' +
     'από ποια χώρα, με ποιον browser), ποτέ ποιος είσαι.';
+}
+
+// Booking. Without bookingApi.url every "Κλείσε ώρα" button opens links.booking (an outside
+// service) in a new tab. With it, the site gets its own page, book.html, whose form talks to
+// the booking-system API, and the buttons go there in the same tab.
+const bookingApi = site.bookingApi || { url: '', shopSlug: '' };
+const bookingOn = bookingApi.url !== '';
+if (bookingOn && bookingApi.shopSlug === '') {
+  fail(DATA_FILE + ': bookingApi.shopSlug is empty (the shop\'s id in the booking API, e.g. demo-barber)');
+}
+const NEW_TAB_NOTE = '<span class="visually-hidden"> (ανοίγει σε νέα καρτέλα)</span>';
+if (bookingOn) {
+  values['booking.href'] = 'book.html';
+  values['booking.href404'] = values['website.path'] + 'book.html';   // the 404 page uses full paths
+  values['booking.newTab'] = '';
+  values['booking.newTabNote'] = '';
+  values['booking.where'] = 'online';
+  values['booking.footerText'] = 'Κλείσε ώρα online';
+  values['privacy.collects'] =
+    'Μόνο ό,τι γράφεις στη φόρμα κράτησης (όνομα, τηλέφωνο, email). Δεν υπάρχουν λογαριασμοί ή cookies. ' +
+    'Οι γραμματοσειρές και οι εικόνες φορτώνονται από το ίδιο το site, όχι από τρίτους (π.χ. Google Fonts).';
+  values['privacy.booking'] =
+    'Τα ραντεβού κλείνονται στη σελίδα «Κλείσε ώρα» αυτού του site. Όνομα, τηλέφωνο και email ' +
+    'αποθηκεύονται στο σύστημα κρατήσεων του καταστήματος και χρησιμοποιούνται μόνο για το ραντεβού σου. ' +
+    'Για διόρθωση ή διαγραφή των στοιχείων σου, πάρε μας τηλέφωνο.';
+  values['privacy.otherSites'] = 'Instagram, TikTok ή Google Maps';
+  values['privacy.summary'] = 'χωρίς cookies, με φόρμα κράτησης που κρατά μόνο ό,τι χρειάζεται το ραντεβού';
+  values['privacy.ogDescription'] = 'Χωρίς cookies. Τι κρατά η φόρμα κράτησης και πώς χειρίζεται το site τα δεδομένα σου.';
+  values['privacy.intro'] = 'Με λίγα λόγια: αυτό το site δεν χρησιμοποιεί cookies και δεν αποθηκεύει τίποτα στη συσκευή σου. ' +
+    'Η μόνη φόρμα είναι η φόρμα κράτησης, που στέλνει όνομα, τηλέφωνο και email στο σύστημα κρατήσεων του καταστήματος.';
+} else {
+  values['booking.href'] = escapeHtml(site.links.booking);
+  values['booking.href404'] = values['booking.href'];
+  values['booking.newTab'] = ' target="_blank" rel="noopener"';
+  values['booking.newTabNote'] = NEW_TAB_NOTE;
+  values['booking.where'] = 'online στο ' + escapeHtml(site.links.bookingName);
+  values['booking.footerText'] = 'Κλείσε ώρα στο ' + escapeHtml(site.links.bookingName);
+  values['privacy.collects'] =
+    'Τίποτα που να σε αναγνωρίζει. Δεν υπάρχουν φόρμες, λογαριασμοί ή cookies. ' +
+    'Οι γραμματοσειρές και οι εικόνες φορτώνονται από το ίδιο το site, όχι από τρίτους (π.χ. Google Fonts).';
+  values['privacy.booking'] =
+    'Τα ραντεβού κλείνονται στο ' + escapeHtml(site.links.bookingName) + '. Ό,τι στοιχεία δίνεις εκεί ' +
+    '(όνομα, τηλέφωνο, email) τα διαχειρίζεται το ' + escapeHtml(site.links.bookingName) + ' σύμφωνα με τη ' +
+    'δική του πολιτική απορρήτου, και τα χρησιμοποιούμε μόνο για το ραντεβού σου.';
+  values['privacy.otherSites'] = escapeHtml(site.links.bookingName) + ', Instagram, TikTok ή Google Maps';
+  values['privacy.summary'] = 'χωρίς cookies, χωρίς φόρμες, κρατήσεις μέσω ' + escapeHtml(site.links.bookingName);
+  values['privacy.ogDescription'] = 'Χωρίς cookies, χωρίς φόρμες. Πώς χειρίζεται το site τα δεδομένα σου.';
+  values['privacy.intro'] = 'Με λίγα λόγια: αυτό το site δεν χρησιμοποιεί cookies, δεν έχει φόρμες και δεν αποθηκεύει τίποτα στη συσκευή σου.';
 }
 
 // 2c. Opening hours.
@@ -493,7 +542,7 @@ const business = {
   hasMap: 'https://www.google.com/maps/search/?api=1&query=' + values['address.mapsQuery'],
   openingHoursSpecification: openingHoursSpec,
   sameAs,
-  potentialAction: { '@type': 'ReserveAction', target: site.links.booking },
+  potentialAction: { '@type': 'ReserveAction', target: bookingOn ? url + 'book.html' : site.links.booking },
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Τιμές', itemListElement: offers },
 };
 if (a.geo) business.geo = { '@type': 'GeoCoordinates', latitude: a.geo.lat, longitude: a.geo.lng };
@@ -509,7 +558,9 @@ values['jsonld'] = safeJsonForScript({
 // ---------------------------------------------------------------------------
 // Step 3: fill every page in src/ and keep the results in memory.
 // ---------------------------------------------------------------------------
-const pages = readdirSync('src').filter(file => file.endsWith('.html') || file.endsWith('.txt'));
+const pages = readdirSync('src')
+  .filter(file => file.endsWith('.html') || file.endsWith('.txt'))
+  .filter(file => file !== 'book.html' || bookingOn);   // the booking page exists only with bookingApi.url
 const MENU = ['index', 'prices', 'work', 'visit'];   // the pages in the menu
 const finished = {};   // file name -> finished text
 let missing = [];      // placeholders that had no value

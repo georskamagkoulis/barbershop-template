@@ -35,7 +35,7 @@
         <h1 class="display hero__title">{{copy.notFoundTitle}}</h1>
         <p class="notfound__text">{{copy.notFoundText}}</p>
         <div class="hero__actions">
-          <a class="btn btn--book btn--block" href="{{links.booking}}" target="_blank" rel="noopener">Κλείσε ώρα<svg class="icon icon--sm" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden"> (ανοίγει σε νέα καρτέλα)</span></a>
+          <a class="btn btn--book btn--block" href="{{booking.href404}}"{{booking.newTab}}>Κλείσε ώρα<svg class="icon icon--sm" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>{{booking.newTabNote}}</a>
           <a class="icon-link" href="{{website.path}}">Πίσω στην αρχική</a>
         </div>
         <p class="label frame__notch">{{brand.tagline}}</p>
