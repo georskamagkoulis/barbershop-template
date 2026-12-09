@@ -14,7 +14,7 @@ description: "Έλεγχος ασφάλειας ενός στατικού site �
 | **A01 Broken Access Control** | Να μη δημοσιεύεται ό,τι δεν πρέπει | Το workflow ανεβάζει μόνο `*.html`, sitemap, robots, manifest, `css/`, `js/`, `assets/`. Όχι `data/`, `src/`, `tests/`, `scripts/`, `assets-inbox/`, `.claude/` | Άνοιξε `.github/workflows/deploy.yml` → βήμα «Collect the public files». Στο live site το `/data/site.json` δίνει 404 |
 | **A02 Cryptographic Failures** | Όλα μέσω HTTPS, κανένα secret στο repo | GitHub Pages με «Enforce HTTPS». Σύνδεσμοι μόνο `https://` (schema `uri-https`). | Audit: «no http:// links», «no secrets in tracked files». Pages settings: Enforce HTTPS ✔ |
 | **A03 Injection (XSS)** | Κείμενο από τα δεδομένα να μη γίνει κώδικας | Το build κάνει `escapeHtml` σε κάθε τιμή. Το JSON-LD γράφεται με `JSON.stringify` και το `<` γίνεται `<`. Η JS δεν χρησιμοποιεί `innerHTML`, `eval`, `document.write` | Test «text from the data is escaped...» · Audit: «no eval / innerHTML» |
-| **A04 Insecure Design** | Μικρή επιφάνεια από σχεδιασμό | Καμία φόρμα, κανένας λογαριασμός, κανένα cookie. Κράτηση σε τρίτη υπηρεσία. Κάθε νέα λειτουργία (φόρμα, chat, upload) απαιτεί ρητή έγκριση, threat model και ενημέρωση της σελίδας απορρήτου | Audit WARN αν εμφανιστεί `<form>` |
+| **A04 Insecure Design** | Μικρή επιφάνεια από σχεδιασμό | Καμία φόρμα, κανένας λογαριασμός, κανένα cookie. Κράτηση σε τρίτη υπηρεσία, ή (με `bookingApi`) στη φόρμα του `book.html`, που είναι η μόνη εγκεκριμένη φόρμα (threat model παρακάτω). Κάθε νέα λειτουργία (φόρμα, chat, upload) απαιτεί ρητή έγκριση, threat model και ενημέρωση της σελίδας απορρήτου | Audit WARN αν εμφανιστεί `<form>` |
 | **A05 Security Misconfiguration** | CSP, referrer, ρυθμίσεις workflow | `<meta http-equiv="Content-Security-Policy">`: `default-src 'self'`, χωρίς `unsafe-inline/eval`, `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`, `connect-src 'none'`. `referrer: strict-origin-when-cross-origin`. Workflow με ελάχιστα `permissions` | Audit: CSP checks, «workflow sets explicit permissions» |
 | **A06 Vulnerable Components** | Βιβλιοθήκες και actions | Μηδέν npm εξαρτήσεις στο site, fonts self-hosted, καμία βιβλιοθήκη JS. Dependabot για τα GitHub Actions | Audit: Dependabot. Αν προστεθεί πακέτο: `npm audit` |
 | **A07 Identification & Auth Failures** | Login/συνεδρίες | Δεν εφαρμόζεται (κανένα login). Η πρόσβαση στο GitHub λογαριασμό: 2FA υποχρεωτικό | Χειροκίνητα: 2FA στο GitHub, ξεχωριστός λογαριασμός ανά οργανισμό/πελάτη αν ζητηθεί |
@@ -32,6 +32,13 @@ description: "Έλεγχος ασφάλειας ενός στατικού site �
 2. Server-side έλεγχος εισόδου (ποτέ μόνο στο browser), όρια ρυθμού, κανένα secret στον client.
 3. CSP: άνοιξε μόνο τη συγκεκριμένη διεύθυνση (`connect-src https://...`), όχι wildcard.
 4. Ενημέρωση σελίδας απορρήτου και tests.
+
+### Threat model: φόρμα κράτησης (`book.html`, μόνο με `bookingApi`)
+1. **Ποιος στέλνει τι:** ο επισκέπτης στέλνει υπηρεσία, ώρα, όνομα, τηλέφωνο και email με `fetch` στο booking-system API (`POST /api/businesses/{slug}/bookings`). Χωρίς cookies και χωρίς login.
+2. **Πού καταλήγει:** στη βάση του booking-system. Το static site δεν κρατά τίποτα. Η απάντηση δεν επιστρέφει προσωπικά δεδομένα.
+3. **XSS:** ό,τι έρχεται από το API γράφεται με `textContent`. Το CSP επιτρέπει `connect-src` μόνο προς τη διεύθυνση του API και μόνο σε αυτή τη σελίδα, και `form-action 'none'`.
+4. **Τι μπορεί να πάει στραβά:** το endpoint είναι δημόσιο, και το CORS **δεν** το προστατεύει από `curl` και bots. Μπορεί κάποιος να γεμίσει το ημερολόγιο με ψεύτικες κρατήσεις. Η άμυνα είναι στον server: έλεγχος εισόδου (υπάρχει), rate limiting και όριο κρατήσεων ανά τηλέφωνο (**πριν από το πρώτο online deploy του API**).
+5. **Απόρρητο:** η σελίδα απορρήτου αλλάζει μόνη της στο build, ώστε να λέει τι κρατά η φόρμα.
 
 ## Αναφορά
 Πίνακας: `OWASP | Κατάσταση (OK / Προσοχή / Πρόβλημα / Δεν εφαρμόζεται / Δεν ελέγχθηκε) | Απόδειξη | Τι να γίνει`. Τελική γραμμή: ό,τι μένει χειροκίνητο (2FA, HTTPS enforce, 404 στο /data/).

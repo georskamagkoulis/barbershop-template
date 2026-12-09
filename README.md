@@ -36,13 +36,32 @@ Edit το `data/site.json` (στο github.com με το μολύβι, ή τοπ�
 ```
 Χωρίς `hours` = κλειστά. Οι λήξασες εξαφανίζονται μόνες τους (το site ξαναχτίζεται κάθε ώρα). **Μπλόκαρε τις ίδιες μέρες και στο σύστημα κρατήσεων.**
 
+### Δική μας σελίδα κράτησης (booking-system API)
+
+Χωρίς το πεδίο `bookingApi`, τα κουμπιά «Κλείσε ώρα» ανοίγουν το `links.booking` (εξωτερική υπηρεσία) σε νέα καρτέλα.
+Με αυτό, το build φτιάχνει και τη σελίδα `book.html`, και όλα τα κουμπιά πάνε εκεί:
+
+```json
+"bookingApi": { "url": "https://api.example.com", "shopSlug": "demo-barber" }
+```
+
+- `url`: η διεύθυνση του booking-system, χωρίς path και χωρίς `/` στο τέλος. Μόνο `https://` (το `http://localhost:8080` γίνεται δεκτό για τοπική δοκιμή, αλλά το `release-check` το απορρίπτει).
+- `shopSlug`: το id του μαγαζιού στο API.
+- Η φόρμα παίρνει υπηρεσίες, τιμές και ελεύθερες ώρες από το API, άρα δεν χρειάζεται να συμφωνούν με τα `prices`.
+- Μόνο το `book.html` μπορεί να μιλήσει με το API (`connect-src` μόνο αυτή η διεύθυνση). Οι άλλες σελίδες μένουν με `connect-src 'none'`.
+- Το API πρέπει να επιτρέπει το origin του site: `BOOKING_CORS_ALLOWED_ORIGINS=https://user.github.io` στο backend (χωρίς το path του repo).
+- Χωρίς JavaScript, ή όταν το API δεν απαντά, η σελίδα δείχνει το τηλέφωνο.
+- Η σελίδα απορρήτου αλλάζει μόνη της ώστε να λέει τι κρατά η φόρμα.
+
+Τοπική δοκιμή: ξεκίνα το API (`mvn spring-boot:run -Dspring-boot.run.profiles=dev` στο booking-system), βάλε `"url": "http://localhost:8080", "shopSlug": "demo-barber"`, τρέξε `npm run build` και σέρβιρε τον φάκελο στο `http://localhost:5500` (όχι `127.0.0.1`, όχι διπλό κλικ).
+
 ## Τι ελέγχεται αυτόματα
 
 - **Schema** (`data/*.schema.json`): κάθε πεδίο υπάρχει, σωστός τύπος και μέγεθος, σύνδεσμοι μόνο `https://`, άγνωστο πεδίο = λάθος.
 - **Θέμα**: το build αρνείται χρώματα με χαμηλή αντίθεση (WCAG).
 - **Εικόνες**: αρχείο που λείπει σταματά το build· width/height διαβάζονται από το αρχείο.
 - **Escaping (XSS)**: κάθε τιμή περνά από escape· το JSON-LD γράφεται με `JSON.stringify`.
-- **`npm test`**: 23 tests. **`npm run audit`**: SEO, δομή, alt, ARIA, JSON-LD, CSP και εξωτερικοί πόροι, inline scripts, sinks XSS, secrets, workflow, βάρος. **`npm run release-check`**: και υπολείμματα του demo.
+- **`npm test`**: 29 tests. **`npm run audit`**: SEO, δομή, alt, ARIA, JSON-LD, CSP και εξωτερικοί πόροι, inline scripts, sinks XSS, secrets, workflow, βάρος. **`npm run release-check`**: και υπολείμματα του demo.
 
 Τι δεν ελέγχεται από κώδικα (χειροκίνητα, βλ. `.claude/skills/new-site`): Search Console, Google Business Profile, πραγματικό κινητό, 2FA στο GitHub, Enforce HTTPS.
 
@@ -64,7 +83,7 @@ tests/                          tests (npm test)
 
 ## Ασφάλεια και όρια του GitHub Pages
 
-Καμία φόρμα, κανένα cookie, κανένα εξωτερικό script ή font, CSP χωρίς `unsafe-*`. Το GitHub Pages όμως δεν επιτρέπει δικά σου HTTP headers (`X-Frame-Options`, HSTS, `frame-ancestors`): η CSP μπαίνει με `<meta>`. Για πλήρη headers χρησιμοποίησε Cloudflare Pages ή Netlify με αρχείο `_headers`. Αναλυτικά: `.claude/skills/security-owasp`.
+Καμία φόρμα (εκτός από το προαιρετικό `book.html`, που στέλνει μόνο στο booking API), κανένα cookie, κανένα εξωτερικό script ή font, CSP χωρίς `unsafe-*`. Το GitHub Pages όμως δεν επιτρέπει δικά σου HTTP headers (`X-Frame-Options`, HSTS, `frame-ancestors`): η CSP μπαίνει με `<meta>`. Για πλήρη headers χρησιμοποίησε Cloudflare Pages ή Netlify με αρχείο `_headers`. Αναλυτικά: `.claude/skills/security-owasp`.
 
 ## Σημειώσεις
 - Οι γραμματοσειρές (Manrope, Noto Serif Display, EB Garamond, Fira Sans Extra Condensed) είναι SIL OFL (`assets/fonts/OFL.txt`).

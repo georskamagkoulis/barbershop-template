@@ -126,6 +126,11 @@ for (const file of pages) {
   expect(csp !== '', A, 'Content-Security-Policy present', 'no CSP meta tag');
   expect(!/unsafe-inline|unsafe-eval|\*|(?:script|default)-src[^;]*https?:/.test(csp), A, 'CSP has no unsafe-inline / unsafe-eval / wildcard / external script', 'CSP: ' + csp);
   expect(/object-src 'none'/.test(csp) && /base-uri 'self'/.test(csp), A, "CSP: object-src 'none' and base-uri 'self'", 'CSP is missing these');
+  // Only the booking page may send data anywhere, and only to the booking API.
+  const connectSrc = ((/connect-src ([^;]*)/.exec(csp) || [])[1] || '').trim();
+  const allowedConnect = file === 'book.html' ? (site.bookingApi || {}).url : "'none'";
+  expect(connectSrc === allowedConnect, A, 'CSP connect-src is ' + allowedConnect, 'connect-src is "' + connectSrc + '"');
+  expect(/form-action 'none'/.test(csp), A, "CSP: form-action 'none'", 'a form could be sent somewhere by the browser');
   expect(!/<script(?![^>]*(?:src=|type="application\/ld\+json"))[^>]*>/.test(html), A, 'no inline scripts', 'inline <script> found');
   expect(!/\son[a-z]+="/.test(body.replace(/"[^"]*"/g, m => m.replace(/\son[a-z]+=/g, ''))), A, 'no inline event handlers (onclick=...)', 'inline on...= attribute found');
   expect(!/\sstyle="/.test(html), A, 'no inline style attributes (CSP style-src self)', 'style="..." found');
@@ -206,6 +211,13 @@ for (const file of pages) {
   ].filter(([found]) => found).map(([, what]) => what);
   if (RELEASE) expect(leftovers.length === 0, 'release', 'no leftovers of the template', leftovers.join('; '));
   else if (leftovers.length > 0) warn('release', 'template leftovers (a FAIL with --release)', leftovers.join('; '));
+
+  // http://localhost is for testing on your own computer. On the live site every visitor's
+  // browser would call their own computer, so it fails in release mode and in the GitHub
+  // Action that deploys (GITHUB_ACTIONS is set there), and is only a warning locally.
+  const localApi = /^http:/.test((site.bookingApi || {}).url || '');
+  const strict = RELEASE || process.env.GITHUB_ACTIONS === 'true';
+  if (localApi) add(strict ? 'FAIL' : 'WARN', 'release', 'bookingApi.url is not a local test address', site.bookingApi.url + ': change it to the https address of the API before publishing');
 }
 
 // ---------------------------------------------------------------- report
